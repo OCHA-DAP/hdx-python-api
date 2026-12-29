@@ -613,7 +613,7 @@ class Resource(HDXObject):
                         dataset_resources, self
                     )
                 )
-                if matching_index:
+                if matching_index is not None:
                     matching_resource = dataset_resources[matching_index]
                     loadedid = matching_resource.get("id")
                     if loadedid:

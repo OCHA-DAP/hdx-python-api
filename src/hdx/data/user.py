@@ -245,11 +245,13 @@ class User(HDXObject):
         for user in users:
             recipients.append(user.data["email"])
         ccemails = []
-        for user in cc:
-            ccemails.append(user.data["email"])
+        if cc:
+            for user in cc:
+                ccemails.append(user.data["email"])
         bccemails = []
-        for user in bcc:
-            bccemails.append(user.data["email"])
+        if bcc:
+            for user in bcc:
+                bccemails.append(user.data["email"])
         if configuration is None:
             configuration = users[0].configuration
         configuration.emailer().send(
