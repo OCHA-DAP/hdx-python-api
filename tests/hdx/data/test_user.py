@@ -663,6 +663,13 @@ Content-Transfer-Encoding: 7bit
             "mail_options": ["a", "b"],
             "rcpt_options": [1, 2],
         }
+        User.email_users(
+            users,
+            TestUser.subject,
+            TestUser.text_body,
+            sender=TestUser.sender,
+        )
+        assert email.server.recipients == ["xxx@gmail.com", "aaa@gmail.com"]
         with pytest.raises(ValueError):
             User.email_users(
                 [],
